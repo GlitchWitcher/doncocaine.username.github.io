@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Mini App</title>
+    <link rel="stylesheet" href="{{ web_app_url }}/static/css/style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 College Helper</h1>
+            <div class="user-info" id="userInfo">
+                <span>Загрузка...</span>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" onclick="showTab('schedule')">📅 Расписание</button>
+            <button class="tab" onclick="showTab('materials')">📚 Материалы</button>
+            <button class="tab" onclick="showTab('profile')">👤 Профиль</button>
+        </nav>
+
+        <div id="schedule" class="tab-content active">
+            <h2>Расписание пар</h2>
+            <div class="day-selector">
+                <button onclick="loadSchedule('monday')">Пн</button>
+                <button onclick="loadSchedule('tuesday')">Вт</button>
+                <button onclick="loadSchedule('wednesday')">Ср</button>
+                <button onclick="loadSchedule('thursday')">Чт</button>
+                <button onclick="loadSchedule('friday')">Пт</button>
+            </div>
+            <div id="schedule-content" class="schedule-content">
+                <p>Выберите день недели</p>
+            </div>
+        </div>
+
+        <div id="materials" class="tab-content">
+            <h2>Учебные материалы</h2>
+            <div id="materials-content">
+                <p>Загрузка материалов...</p>
+            </div>
+        </div>
+
+        <div id="profile" class="tab-content">
+            <h2>Ваш профиль</h2>
+            <div id="profile-content">
+                <p>Информация о пользователе...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ web_app_url }}/static/js/script.js"></script>
+</body>
+</html>
